@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Analytics — AdminPro</title>
+    <script src="js/theme-init.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <div class="flex min-h-screen">
+      <aside
+        id="appSidebar"
+        class="fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] -translate-x-full flex-col bg-slate-900 text-white shadow-xl transition-transform duration-200 ease-out md:relative md:z-0 md:max-w-none md:translate-x-0 md:shadow-none"
+      >
+        <div id="sidebarMount" class="flex min-h-0 flex-1 flex-col overflow-hidden"></div>
+      </aside>
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div id="headerMount"></div>
+        <main class="flex-1 space-y-6 p-4 md:p-6 lg:p-8">
+          <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Analytics</h1>
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Interactive breakdown of orders and inventory performance</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="analyticsRange" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm dark:border-slate-600 dark:bg-slate-800 dark:text-white">
+                <option value="7">Last 7</option>
+                <option value="30" selected>Last 30</option>
+                <option value="90">Last 90</option>
+              </select>
+              <button id="analyticsToggleType" type="button" class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">Switch to Line</button>
+            </div>
+          </div>
+          <div class="grid gap-6 sm:grid-cols-3">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Orders analyzed</p>
+              <p id="analyticsOrdersStat" class="mt-1 text-2xl font-bold text-slate-900 dark:text-white">0</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Revenue total</p>
+              <p id="analyticsRevenueStat" class="mt-1 text-2xl font-bold text-indigo-600 dark:text-indigo-400">$0</p>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <p class="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">Avg order value</p>
+              <p id="analyticsAvgStat" class="mt-1 text-2xl font-bold text-emerald-600 dark:text-emerald-400">$0</p>
+            </div>
+          </div>
+          <div class="grid gap-6 lg:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-6">
+              <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Order totals trend</h2>
+              <div class="relative mt-4 h-72">
+                <canvas id="chartBar"></canvas>
+              </div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-6">
+              <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Inventory mix</h2>
+              <div class="relative mt-4 h-72">
+                <canvas id="chartPie"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 md:p-6">
+            <h2 class="text-lg font-semibold text-slate-900 dark:text-white">Product stock comparison</h2>
+            <div class="relative mt-4 h-72">
+              <canvas id="chartStock"></canvas>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/guard.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/analytics.js"></script>
+  </body>
+</html>

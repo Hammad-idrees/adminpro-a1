@@ -1,0 +1,15 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/login", "destination": "/login.html" },
+    { "source": "/signup", "destination": "/signup.html" },
+    { "source": "/dashboard", "destination": "/dashboard.html" },
+    { "source": "/users", "destination": "/users.html" },
+    { "source": "/products", "destination": "/products.html" },
+    { "source": "/orders", "destination": "/orders.html" },
+    { "source": "/analytics", "destination": "/analytics.html" },
+    { "source": "/notifications", "destination": "/notifications.html" },
+    { "source": "/settings", "destination": "/settings.html" }
+  ]
+}

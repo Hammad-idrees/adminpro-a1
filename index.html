@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AdminPro — Admin Dashboard</title>
+    <script src="js/theme-init.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+  </head>
+  <body class="min-h-full bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <header class="border-b border-slate-200 bg-white/80 backdrop-blur dark:border-slate-800 dark:bg-slate-900/80">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <span class="text-lg font-bold tracking-tight text-indigo-600 dark:text-indigo-400">AdminPro</span>
+        <nav class="flex gap-2">
+          <a href="login.html" class="rounded-lg px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800">Login</a>
+          <a href="signup.html" class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white shadow hover:bg-indigo-500">Sign up</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+        <div class="mx-auto max-w-3xl text-center">
+          <h1 class="text-4xl font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl">Control your operations in one place</h1>
+          <p class="mt-6 text-lg text-slate-600 dark:text-slate-300">
+            AdminPro is a frontend-only admin dashboard demo: users, products, analytics, and notifications — powered by mock data and
+            <code class="rounded bg-slate-200 px-1 py-0.5 text-sm dark:bg-slate-800">localStorage</code>.
+          </p>
+          <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <a href="login.html" class="inline-flex min-w-[8rem] justify-center rounded-xl bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-500">Login</a>
+            <a href="signup.html" class="inline-flex min-w-[8rem] justify-center rounded-xl border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 shadow-sm transition hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800">Sign up</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="border-y border-slate-200 bg-white py-16 dark:border-slate-800 dark:bg-slate-900/50">
+        <div class="mx-auto max-w-6xl px-4">
+          <h2 class="text-center text-2xl font-bold text-slate-900 dark:text-white">Features</h2>
+          <p class="mx-auto mt-2 max-w-2xl text-center text-slate-600 dark:text-slate-400">Everything you need for a realistic admin experience — without a backend.</p>
+          <div class="mt-12 grid gap-8 md:grid-cols-3">
+            <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">📊</div>
+              <h3 class="mt-4 text-lg font-semibold">Dashboard &amp; charts</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Summary cards and interactive charts using mock data from your browser.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">🗂️</div>
+              <h3 class="mt-4 text-lg font-semibold">CRUD &amp; search</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Manage users and products with full create, read, update, delete workflows.</p>
+            </article>
+            <article class="rounded-2xl border border-slate-200 bg-slate-50 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+              <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-200">🔐</div>
+              <h3 class="mt-4 text-lg font-semibold">Simulated auth</h3>
+              <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Login and signup with <code class="text-xs">localStorage</code> session simulation — demo only, not secure.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-200 bg-white py-10 dark:border-slate-800 dark:bg-slate-950">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-sm text-slate-500 md:flex-row dark:text-slate-400">
+        <p>&copy; <span id="y"></span> AdminPro. SE-3003 Web Engineering demo.</p>
+        <div class="flex gap-6">
+          <a href="login.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Login</a>
+          <a href="signup.html" class="hover:text-indigo-600 dark:hover:text-indigo-400">Sign up</a>
+        </div>
+      </div>
+    </footer>
+    <script>
+      document.getElementById("y").textContent = new Date().getFullYear();
+    </script>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+      (function () {
+        if (typeof AppAuth !== "undefined" && AppAuth.isLoggedIn()) {
+          var nav = document.querySelector("header nav");
+          if (nav) {
+            var go = document.createElement("a");
+            go.href = "dashboard.html";
+            go.className = "rounded-lg bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500";
+            go.textContent = "Dashboard";
+            nav.insertBefore(go, nav.firstChild);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

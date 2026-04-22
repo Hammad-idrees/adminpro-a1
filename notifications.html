@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Notifications — AdminPro</title>
+    <script src="js/theme-init.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: "class" };
+    </script>
+  </head>
+  <body
+    class="min-h-screen bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100"
+  >
+    <div class="flex min-h-screen">
+      <aside
+        id="appSidebar"
+        class="fixed inset-y-0 left-0 z-50 flex w-64 max-w-[85vw] -translate-x-full flex-col bg-slate-900 text-white shadow-xl transition-transform duration-200 ease-out md:relative md:z-0 md:max-w-none md:translate-x-0 md:shadow-none"
+      >
+        <div
+          id="sidebarMount"
+          class="flex min-h-0 flex-1 flex-col overflow-hidden"
+        ></div>
+      </aside>
+      <div class="flex min-w-0 flex-1 flex-col">
+        <div id="headerMount"></div>
+        <main class="flex-1 space-y-6 p-4 md:p-6 lg:p-8">
+          <div
+            class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between"
+          >
+            <div>
+              <h1
+                class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white"
+              >
+                Notifications
+              </h1>
+              <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">
+                Mark as read or delete — persisted in localStorage
+              </p>
+              <p class="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                Unread: <span id="notifyUnreadCount" class="font-semibold text-indigo-600 dark:text-indigo-400">0</span>
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="btnMarkAllRead"
+                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              >
+                Mark all read
+              </button>
+              <button
+                type="button"
+                id="btnClearRead"
+                class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+              >
+                Clear read
+              </button>
+              <button
+                type="button"
+                id="btnSeedNotify"
+                class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500"
+              >
+                Add demo notification
+              </button>
+            </div>
+          </div>
+          <ul id="notificationList" class="space-y-3"></ul>
+        </main>
+      </div>
+    </div>
+    <script src="js/storage.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/guard.js"></script>
+    <script src="js/shell.js"></script>
+    <script src="js/notifications.js"></script>
+  </body>
+</html>
